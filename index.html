@@ -44,8 +44,28 @@
     </section>
 
     <section id="coleccion" aria-labelledby="titulo-coleccion">
-      <h2 id="titulo-coleccion">Colección</h2>
+      <h2 id="titulo-coleccion" tabindex="-1">Colección</h2>
+      <div id="filtros" class="filtros" role="group" aria-label="Filtros de la colección" hidden>
+        <div>
+          <label for="filtro-epoca">Época</label>
+          <select id="filtro-epoca" autocomplete="off">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <div>
+          <label for="filtro-sala">Sala</label>
+          <select id="filtro-sala" autocomplete="off">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <button id="limpiar" class="boton" type="button">Limpiar filtros</button>
+      </div>
+      <p id="contador" class="dato" role="status"></p>
       <ul id="lista-inventos" class="cuadricula" role="list"></ul>
+      <div id="sin-resultados" hidden>
+        <p>No hay inventos con esa combinación</p>
+        <button id="limpiar-vacio" class="boton" type="button">Limpiar filtros</button>
+      </div>
     </section>
 
     <section id="visita" aria-labelledby="titulo-visita">

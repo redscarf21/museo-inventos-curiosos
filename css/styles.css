@@ -151,6 +151,13 @@ main > section + section {
   text-decoration: none;
 }
 
+button.boton {
+  border: 0;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 .boton:hover {
   background: var(--texto);
 }
@@ -190,6 +197,38 @@ main > section + section {
 
 .tarjeta p {
   margin: 0 0 0.5rem;
+}
+
+/* Filtros */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--espacio);
+  margin-bottom: var(--espacio);
+}
+
+.filtros[hidden] {
+  display: none;
+}
+
+.filtros > div {
+  flex: 1 1 14rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 2px solid var(--verde);
+  border-radius: 4px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
 }
 
 .dato {

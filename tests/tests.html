@@ -21,8 +21,8 @@
     import { salas } from './js/data/salas.js';
     import { epocas, inventos } from './js/data/inventos.js';
     import { visita } from './js/data/visita.js';
-    import { contarPorSala } from './js/filtros.js';
-    import { crearImagen, formatearPrecio, mostrarColeccion, mostrarSalas, mostrarVisita, textoConteo } from './js/render.js';
+    import { contarPorSala, filtrarInventos } from './js/filtros.js';
+    import { crearImagen, formatearPrecio, mostrarColeccion, mostrarSalas, mostrarVisita, textoContador, textoConteo } from './js/render.js';
 
     const lista = document.querySelector('#resultados');
     let pasan = 0;
@@ -225,6 +225,47 @@
       assert(horarios.children.length === 7 && horarios.textContent.includes('Cerrado'), 'horarios');
       assert(tarifas.textContent.includes('Gratis') && tarifas.textContent.includes('S/ 12.00'), 'tarifas');
       assert(direccion.textContent === visita.direccion, 'dirección');
+    });
+
+    const muestra = [
+      { id: 'a', epoca: 'Era del vapor', sala: 'hogar' },
+      { id: 'b', epoca: 'Era del vapor', sala: 'ocio' },
+      { id: 'c', epoca: 'Era digital', sala: 'hogar' },
+    ];
+
+    function filtra(filtros, esperado) {
+      const ids = filtrarInventos(muestra, filtros).map((invento) => invento.id).join(',');
+      assert(ids === esperado, `se esperaba "${esperado}" y salió "${ids}"`);
+    }
+
+    prueba('sin filtros se muestran todos', () => {
+      filtra({ epoca: '', sala: '' }, 'a,b,c');
+      filtra(undefined, 'a,b,c');
+    });
+    prueba('filtra solo por época', () => filtra({ epoca: 'Era del vapor', sala: '' }, 'a,b'));
+    prueba('filtra solo por sala', () => filtra({ epoca: '', sala: 'hogar' }, 'a,c'));
+    prueba('con ambos filtros muestra la intersección', () => filtra({ epoca: 'Era del vapor', sala: 'hogar' }, 'a'));
+    prueba('devuelve una lista vacía si ninguno coincide', () => filtra({ epoca: 'Era digital', sala: 'ocio' }, ''));
+    prueba('filtrar no cambia la lista original', () => {
+      const antes = JSON.stringify(muestra);
+      filtrarInventos(muestra, { epoca: 'Era digital', sala: '' }).pop();
+      assert(JSON.stringify(muestra) === antes, 'cambió');
+    });
+    prueba('los datos tienen una combinación sin inventos', () => {
+      const vacia = epocas.some((epoca) => salas.some((sala) => (
+        filtrarInventos(inventos, { epoca: epoca.nombre, sala: sala.id }).length === 0
+      )));
+      assert(vacia, 'todas tienen inventos');
+    });
+    prueba('el contador muestra los visibles y el total', () => {
+      assert(textoContador(0, 12) === 'Mostrando 0 de 12 inventos', 'texto');
+    });
+    prueba('el botón de cada sala avisa cuál se eligió', () => {
+      const contenedor = document.createElement('ul');
+      const elegidas = [];
+      mostrarSalas(contenedor, salas, inventos, (id) => elegidas.push(id));
+      contenedor.querySelectorAll('button').forEach((boton) => boton.click());
+      assert(elegidas.join(',') === 'hogar,camino,ocio', elegidas.join(','));
     });
 
     const resumen = document.querySelector('#resumen');

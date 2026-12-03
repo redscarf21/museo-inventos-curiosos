@@ -23,6 +23,15 @@ export function textoConteo(total) {
   return total === 1 ? '1 invento' : `${total} inventos`;
 }
 
+export function textoContador(visibles, total) {
+  return `Mostrando ${visibles} de ${total} inventos`;
+}
+
+// Conserva la primera opción ("Todas") y agrega las demás.
+export function llenarOpciones(selector, opciones) {
+  selector.append(...opciones.map(({ valor, texto }) => new Option(texto, valor)));
+}
+
 export function crearImagen(invento) {
   const imagen = document.createElement('img');
   imagen.width = 200;
@@ -41,15 +50,22 @@ export function crearImagen(invento) {
   return imagen;
 }
 
-export function mostrarSalas(contenedor, salas, inventos) {
+export function mostrarSalas(contenedor, salas, inventos, alElegir = () => {}) {
   const ordenadas = [...salas].sort((a, b) => a.orden - b.orden);
   const tarjetas = ordenadas.map((sala) => {
     const tarjeta = crear('li', undefined, 'tarjeta');
     const total = contarPorSala(inventos, sala.id);
+    const titulo = crear('h3', sala.nombre);
+    titulo.id = `sala-${sala.id}`;
+    const boton = crear('button', 'Ver inventos de esta sala', 'boton');
+    boton.type = 'button';
+    boton.setAttribute('aria-describedby', titulo.id);
+    boton.addEventListener('click', () => alElegir(sala.id));
     tarjeta.append(
-      crear('h3', sala.nombre),
+      titulo,
       crear('p', sala.descripcion),
       crear('p', textoConteo(total), 'dato'),
+      boton,
     );
     return tarjeta;
   });
