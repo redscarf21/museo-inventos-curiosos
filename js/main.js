@@ -1,6 +1,7 @@
 import { epocas, inventos } from './data/inventos.js';
 import { salas } from './data/salas.js';
 import { visita } from './data/visita.js';
+import { prepararDetalle } from './detalle.js';
 import { filtrarInventos } from './filtros.js';
 import {
   llenarOpciones, mostrarColeccion, mostrarSalas, mostrarVisita, textoContador,
@@ -9,6 +10,7 @@ import {
 // Menú móvil. Sin JavaScript, el botón sigue oculto y los enlaces se ven.
 const boton = document.querySelector('.menu-boton');
 const menu = document.querySelector('#menu');
+const detalle = document.querySelector('#detalle');
 const pantallaAncha = window.matchMedia('(min-width: 768px)');
 
 function estaAbierto() {
@@ -30,7 +32,8 @@ menu.addEventListener('click', (evento) => {
 });
 
 document.addEventListener('keydown', (evento) => {
-  if (evento.key === 'Escape' && estaAbierto()) {
+  // Con la ficha abierta, Escape solo cierra la ficha
+  if (evento.key === 'Escape' && estaAbierto() && !detalle.open) {
     cambiarMenu(false);
     boton.focus();
   }
@@ -38,6 +41,9 @@ document.addEventListener('keydown', (evento) => {
 
 // Evita que el menú reaparezca abierto al volver a una pantalla pequeña
 pantallaAncha.addEventListener('change', () => cambiarMenu(false));
+
+// Ficha de detalle
+const abrirDetalle = prepararDetalle(detalle, salas);
 
 // Filtros
 const filtros = document.querySelector('#filtros');
@@ -49,7 +55,7 @@ const sinResultados = document.querySelector('#sin-resultados');
 
 function actualizarColeccion() {
   const visibles = filtrarInventos(inventos, { epoca: filtroEpoca.value, sala: filtroSala.value });
-  mostrarColeccion(listaInventos, visibles, salas);
+  mostrarColeccion(listaInventos, visibles, salas, abrirDetalle);
   contador.textContent = textoContador(visibles.length, inventos.length);
   sinResultados.hidden = visibles.length > 0;
 }

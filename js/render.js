@@ -72,13 +72,19 @@ export function mostrarSalas(contenedor, salas, inventos, alElegir = () => {}) {
   contenedor.replaceChildren(...tarjetas);
 }
 
-export function mostrarColeccion(contenedor, inventos, salas) {
+export function mostrarColeccion(contenedor, inventos, salas, alAbrir = () => {}) {
   const tarjetas = inventos.map((invento) => {
     const tarjeta = crear('li', undefined, 'tarjeta');
     const sala = salas.find((opcion) => opcion.id === invento.sala);
+    const titulo = document.createElement('h3');
+    const boton = crear('button', invento.nombre, 'tarjeta-boton');
+    boton.type = 'button';
+    boton.setAttribute('aria-haspopup', 'dialog');
+    boton.addEventListener('click', () => alAbrir(invento, boton));
+    titulo.append(boton);
     tarjeta.append(
       crearImagen(invento),
-      crear('h3', invento.nombre),
+      titulo,
       crear('p', `${invento.epoca} · ${sala ? sala.nombre : 'Sin sala'}`, 'dato'),
       crear('p', invento.descripcion),
     );

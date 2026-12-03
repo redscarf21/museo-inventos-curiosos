@@ -21,6 +21,7 @@
     import { salas } from './js/data/salas.js';
     import { epocas, inventos } from './js/data/inventos.js';
     import { visita } from './js/data/visita.js';
+    import { prepararDetalle } from './js/detalle.js';
     import { contarPorSala, filtrarInventos } from './js/filtros.js';
     import { crearImagen, formatearPrecio, mostrarColeccion, mostrarSalas, mostrarVisita, textoContador, textoConteo } from './js/render.js';
 
@@ -267,6 +268,55 @@
       contenedor.querySelectorAll('button').forEach((boton) => boton.click());
       assert(elegidas.join(',') === 'hogar,camino,ocio', elegidas.join(','));
     });
+
+    function conFicha(funcion) {
+      const dialogo = document.createElement('dialog');
+      const cerrar = document.createElement('button');
+      cerrar.className = 'detalle-cerrar';
+      const contenido = document.createElement('div');
+      contenido.className = 'detalle-contenido';
+      dialogo.append(cerrar, document.createElement('h2'), contenido);
+      const origen = document.createElement('button');
+      document.body.append(origen, dialogo);
+      try {
+        funcion(dialogo, prepararDetalle(dialogo, salas), origen, cerrar);
+      } finally {
+        if (dialogo.open) dialogo.close();
+        dialogo.remove();
+        origen.remove();
+      }
+    }
+
+    prueba('la tarjeta avisa qué invento se activó', () => {
+      const contenedor = document.createElement('ul');
+      const abiertos = [];
+      mostrarColeccion(contenedor, inventos, salas, (invento) => abiertos.push(invento.id));
+      contenedor.querySelectorAll('button')[2].click();
+      assert(abiertos.join(',') === inventos[2].id, abiertos.join(','));
+    });
+    prueba('la ficha muestra todos los datos del invento', () => conFicha((dialogo, abrir, origen) => {
+      const invento = inventos[0];
+      abrir(invento, origen);
+      const sala = salas.find((opcion) => opcion.id === invento.sala);
+      for (const dato of [invento.nombre, invento.inventor, String(invento.anio), invento.epoca, sala.nombre, invento.historia]) {
+        assert(dialogo.textContent.includes(dato), dato);
+      }
+      assert(dialogo.open && dialogo.querySelector('img').alt === invento.imagenAlt, 'ventana o imagen');
+    }));
+    prueba('la ficha muestra los símbolos de HTML como texto', () => conFicha((dialogo, abrir, origen) => {
+      const invento = inventos.find((opcion) => opcion.inventor.includes('<'));
+      abrir(invento, origen);
+      assert(dialogo.textContent.includes(invento.inventor), 'texto');
+      assert(dialogo.querySelector('beto') === null, 'se creó una etiqueta');
+    }));
+    prueba('el botón cierra la ficha y otra se abre sin restos de la anterior', () => conFicha((dialogo, abrir, origen, cerrar) => {
+      abrir(inventos[0], origen);
+      cerrar.click();
+      assert(!dialogo.open, 'sigue abierta');
+      abrir(inventos[1], origen);
+      assert(dialogo.open && dialogo.querySelectorAll('img').length === 1, 'no se abrió bien');
+      assert(!dialogo.textContent.includes(inventos[0].historia), 'quedan restos');
+    }));
 
     const resumen = document.querySelector('#resumen');
     resumen.className = fallan === 0 ? 'ok' : 'falla';

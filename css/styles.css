@@ -199,6 +199,93 @@ button.boton {
   margin: 0 0 0.5rem;
 }
 
+.tarjeta {
+  position: relative;
+}
+
+.tarjeta-boton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Amplía el área del botón a toda la tarjeta */
+.tarjeta-boton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.tarjeta-boton:hover {
+  text-decoration: underline;
+}
+
+.tarjeta-boton:focus-visible {
+  outline: none;
+}
+
+.tarjeta-boton:focus-visible::after {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+
+/* Ficha de detalle */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Mientras la ficha está abierta, el fondo no se desplaza */
+html:has(.detalle[open]) {
+  overflow: hidden;
+}
+
+.detalle {
+  width: min(40rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 3px double var(--cobre);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--texto);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.detalle::backdrop {
+  background: rgb(43 33 24 / 70%);
+}
+
+.detalle h2 {
+  margin-top: var(--espacio);
+}
+
+.detalle img {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin: 0 auto var(--espacio);
+}
+
+.detalle dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem var(--espacio);
+}
+
+.detalle dt {
+  font-weight: bold;
+}
+
+.detalle dd {
+  margin: 0;
+}
+
 /* Filtros */
 .filtros {
   display: flex;
