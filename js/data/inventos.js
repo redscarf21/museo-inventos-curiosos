@@ -101,7 +101,7 @@ export const inventos = [
     inventor: 'Hortensia Quark',
     anio: 1977,
     epoca: 'Era atómica',
-    sala: 'ocio',
+    sala: 'hogar',
     descripcion: 'Aplaude cada vez que alguien se sienta. Es muy insistente.',
     historia: 'Hortensia Quark pensaba que las pequeñas acciones merecían reconocimiento. Su silla tenía dos manos de goma que aplaudían al sentir peso. En el teatro local instalaron doscientas para animar al público. Nadie pudo oír la obra, porque cada cambio de postura iniciaba una ovación. Los actores dijeron que fue su mejor noche.',
   },
