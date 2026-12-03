@@ -24,16 +24,18 @@
 - 2026-12-03: Pull Request 8 fusionado en `main` y publicado. La persona dueña probó el sitio en su teléfono y lo vio bien; pidió tarjetas o imágenes más pequeñas.
 - 2026-12-03: tarjetas compactas por debajo de 559 px. Comparado con y sin el cambio de 560 a 1920 px: sin diferencias. Pruebas locales: 44 pasan, 0 fallan.
 - 2026-12-03: la persona dueña abrió las pruebas: 44 pasan, 0 fallan.
+- 2026-12-03: fase 8 terminada. Pull Request 9 fusionado en `main` y publicado.
+- 2026-12-03: README completo y cinco capturas. Enlaces comprobados e instrucciones para agregar un invento y una sala seguidas en una copia. Pruebas locales: 44 pasan, 0 fallan.
 
 ## Pendiente
 
-- Fase 8: revisar y fusionar el ajuste para teléfono.
+- Fase 9: revisar y fusionar el Pull Request, y crear la etiqueta `v1.0.0`.
+- Ver el ajuste para teléfono en un teléfono real.
 - Probar con un lector de pantalla y otro navegador.
 
 ## Decisiones
 
 - 2026-12-02: trabajar un proyecto a la vez, para terminarlo y entenderlo antes de pasar al siguiente.
-- 2026-12-02: mantener `ENTREVISTA.md` solo en local, para no publicar las respuestas de preparación.
 - 2026-12-02: firmar los commits como Ariel Juárez y publicar en la cuenta redscarf21.
 - 2026-12-03: hacer el primer commit directo en `main`, porque el repositorio estaba vacío y un Pull Request necesita una rama base. El resto pasa por ramas.
 - 2026-12-03: no hacer el diagnóstico inicial; las explicaciones parten de lo básico.
@@ -44,3 +46,4 @@
 - 2026-12-03: usar un solo `<dialog>` para todos los inventos y bloquear el fondo con `:has`, sin depender del evento `close`.
 - 2026-12-03: leer el criterio de Tab como "no llega al contenido de fondo", porque el foco podría pasar a la barra del navegador.
 - 2026-12-03: poner la imagen junto al texto solo en pantallas angostas, para acortar la lista sin cambiar la versión web.
+- 2026-12-03: la prueba del botón de sala toma las salas de los datos, porque al agregar una sala fallaba sin motivo.
