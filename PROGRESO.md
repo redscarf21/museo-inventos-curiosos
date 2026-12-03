@@ -7,10 +7,12 @@
 - 2026-12-03: firma y correo noreply configurados y verificados en este repositorio.
 - 2026-12-03: fase 0 terminada. Primer commit subido a `main` y rama `feature/estructura` creada en local.
 - 2026-12-03: `index.html` con la estructura y los textos aprobados; estructura y enlaces revisados en el navegador.
+- 2026-12-03: fase 1 terminada. Pull Request 1 fusionado en `main`.
+- 2026-12-03: diseño responsive y menú móvil, probados en el navegador integrado a 320, 390, 768 y 1280 px.
 
 ## Pendiente
 
-- Fase 1: revisar y fusionar el Pull Request.
+- Fase 2: revisar y fusionar el Pull Request.
 
 ## Decisiones
 
@@ -19,3 +21,4 @@
 - 2026-12-02: firmar los commits como Ariel Juárez y publicar en la cuenta redscarf21.
 - 2026-12-03: hacer el primer commit directo en `main`, porque el repositorio estaba vacío y un Pull Request necesita una rama base. El resto pasa por ramas.
 - 2026-12-03: no hacer el diagnóstico inicial; las explicaciones parten de lo básico.
+- 2026-12-03: no usar desplazamiento suave. Falló en una prueba, no se confirmó la causa y el proyecto no lo necesita.

@@ -1,0 +1,195 @@
+/* Colores y medidas que se repiten */
+:root {
+  --fondo: #f7f0e1;
+  --superficie: #fffaf0;
+  --texto: #2b2118;
+  --texto-suave: #5c4a3a;
+  --cobre: #8a4b1f;
+  --verde: #1f5f5b;
+  --borde: #d9c7a8;
+  --ancho: 70rem;
+  --espacio: 1rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 4rem);
+}
+
+h2 {
+  margin: 0 0 var(--espacio);
+  color: var(--cobre);
+  font-size: 1.75rem;
+}
+
+a {
+  color: var(--verde);
+}
+
+:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 3px;
+}
+
+/* Enlace para saltar al contenido: se ve al recibir el foco */
+.saltar {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: var(--superficie);
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+/* Cabecera y menú */
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem var(--espacio);
+  padding: 0.75rem var(--espacio);
+  background: var(--superficie);
+  border-bottom: 3px double var(--borde);
+}
+
+.marca {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+}
+
+.marca a {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.menu-boton {
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--verde);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--verde);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.menu {
+  width: 100%;
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 0.6rem 0;
+}
+
+/* El menú solo se oculta si JavaScript ya mostró el botón */
+.menu-boton[aria-expanded="false"]:not([hidden]) + .menu {
+  display: none;
+}
+
+/* Secciones */
+main > section {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 2.5rem var(--espacio);
+}
+
+main > section + section {
+  border-top: 1px solid var(--borde);
+}
+
+.portada {
+  text-align: center;
+}
+
+.lema {
+  color: var(--texto-suave);
+  font-size: 1.2rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  background: var(--verde);
+  color: var(--superficie);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: var(--texto);
+}
+
+#acerca p {
+  max-width: 65ch;
+}
+
+/* Cuadrícula para las tarjetas de la fase 4 */
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--espacio);
+}
+
+footer {
+  padding: 1.5rem var(--espacio);
+  background: var(--texto);
+  color: var(--fondo);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .menu-boton {
+    display: none;
+  }
+
+  .menu,
+  .menu-boton[aria-expanded="false"]:not([hidden]) + .menu {
+    display: block;
+    width: auto;
+  }
+
+  .menu ul {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .portada {
+    padding-block: 6rem;
+  }
+}
