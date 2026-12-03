@@ -21,12 +21,14 @@
 - 2026-12-03: revisión de accesibilidad y teclado. Se corrigió un foco invisible y el desborde de las tablas con texto al 200 %.
 - 2026-12-03: fase 7 terminada. Pull Request 7 fusionado en `main`.
 - 2026-12-03: GitHub Pages activo. Sitio revisado en el navegador integrado a 390 px: archivos iguales a `main`, filtros, fichas y menú. Pruebas publicadas: 44 pasan, 0 fallan.
+- 2026-12-03: Pull Request 8 fusionado en `main` y publicado. La persona dueña probó el sitio en su teléfono y lo vio bien; pidió tarjetas o imágenes más pequeñas.
+- 2026-12-03: tarjetas compactas por debajo de 559 px. Comparado con y sin el cambio de 560 a 1920 px: sin diferencias. Pruebas locales: 44 pasan, 0 fallan.
+- 2026-12-03: la persona dueña abrió las pruebas: 44 pasan, 0 fallan.
 
 ## Pendiente
 
-- Fase 8: probar el sitio publicado en un celular y fusionar el Pull Request.
+- Fase 8: revisar y fusionar el ajuste para teléfono.
 - Probar con un lector de pantalla y otro navegador.
-- Abrir `tests/tests.html` personalmente (condición para terminar el proyecto).
 
 ## Decisiones
 
@@ -41,3 +43,4 @@
 - 2026-12-03: el botón de cada sala quita el filtro de época, para no mostrar una lista vacía sin motivo visible.
 - 2026-12-03: usar un solo `<dialog>` para todos los inventos y bloquear el fondo con `:has`, sin depender del evento `close`.
 - 2026-12-03: leer el criterio de Tab como "no llega al contenido de fondo", porque el foco podría pasar a la barra del navegador.
+- 2026-12-03: poner la imagen junto al texto solo en pantallas angostas, para acortar la lista sin cambiar la versión web.

@@ -398,3 +398,45 @@ footer {
     padding-block: 6rem;
   }
 }
+
+/* Solo teléfonos en vertical: tarjetas e imágenes más compactas */
+@media (max-width: 559px) {
+  main > section {
+    padding-block: 2rem;
+  }
+
+  .tarjeta {
+    padding: 0.75rem;
+  }
+
+  .tarjeta:has(> img) {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 0.75rem;
+  }
+
+  .tarjeta > img {
+    grid-row: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  /* Con el texto ampliado, las palabras largas se parten y no desbordan */
+  .tarjeta-boton,
+  .tarjeta .boton {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .tarjeta p:last-child {
+    margin-bottom: 0;
+  }
+
+  .detalle {
+    padding: 1rem;
+  }
+
+  .detalle img {
+    max-width: 12rem;
+  }
+}
