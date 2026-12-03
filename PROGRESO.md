@@ -19,11 +19,13 @@
 - 2026-12-03: ficha de detalle con `<dialog>`. Pruebas en el navegador integrado: 44 pasan, 0 fallan.
 - 2026-12-03: fase 6 terminada. Pull Request 6 fusionado en `main`.
 - 2026-12-03: revisión de accesibilidad y teclado. Se corrigió un foco invisible y el desborde de las tablas con texto al 200 %.
+- 2026-12-03: fase 7 terminada. Pull Request 7 fusionado en `main`.
+- 2026-12-03: GitHub Pages activo. Sitio revisado en el navegador integrado a 390 px: archivos iguales a `main`, filtros, fichas y menú. Pruebas publicadas: 44 pasan, 0 fallan.
 
 ## Pendiente
 
-- Fase 7: revisar y fusionar el Pull Request.
-- Probar con un lector de pantalla, otro navegador y un celular.
+- Fase 8: probar el sitio publicado en un celular y fusionar el Pull Request.
+- Probar con un lector de pantalla y otro navegador.
 - Abrir `tests/tests.html` personalmente (condición para terminar el proyecto).
 
 ## Decisiones
