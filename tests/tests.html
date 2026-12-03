@@ -266,7 +266,8 @@
       const elegidas = [];
       mostrarSalas(contenedor, salas, inventos, (id) => elegidas.push(id));
       contenedor.querySelectorAll('button').forEach((boton) => boton.click());
-      assert(elegidas.join(',') === 'hogar,camino,ocio', elegidas.join(','));
+      const esperadas = [...salas].sort((a, b) => a.orden - b.orden).map((sala) => sala.id);
+      assert(elegidas.join(',') === esperadas.join(','), elegidas.join(','));
     });
 
     function conFicha(funcion) {
