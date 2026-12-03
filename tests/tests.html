@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas del museo</title>
+  <style>
+    body { max-width: 50rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
+    .ok { color: #17663a; }
+    .falla { color: #a11717; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas del museo</h1>
+  <p id="resumen" role="status">Las pruebas no se han ejecutado. Abre esta página con un servidor local.</p>
+  <ol id="resultados"></ol>
+
+  <script type="module">
+    import { salas } from '../js/data/salas.js';
+    import { epocas, inventos } from '../js/data/inventos.js';
+    import { visita } from '../js/data/visita.js';
+
+    const lista = document.querySelector('#resultados');
+    let pasan = 0;
+    let fallan = 0;
+
+    function assert(condicion, mensaje) {
+      if (!condicion) {
+        throw new Error(mensaje);
+      }
+    }
+
+    function prueba(nombre, funcion) {
+      const item = document.createElement('li');
+      try {
+        funcion();
+        pasan += 1;
+        item.className = 'ok';
+        item.textContent = `Pasa: ${nombre}`;
+      } catch (error) {
+        fallan += 1;
+        item.className = 'falla';
+        item.textContent = `Falla: ${nombre}. ${error.message}`;
+      }
+      lista.append(item);
+    }
+
+    function esTexto(valor, minimo, maximo) {
+      return typeof valor === 'string' && valor.trim() === valor
+        && valor.length >= minimo && valor.length <= maximo;
+    }
+
+    function idsUnicos(elementos) {
+      return new Set(elementos.map((elemento) => elemento.id)).size === elementos.length;
+    }
+
+    // Devuelve una lista de errores; si está vacía, los datos son válidos.
+    function revisarSalas(datos) {
+      const errores = [];
+      if (!idsUnicos(datos)) errores.push('id repetido');
+      if (new Set(datos.map((sala) => sala.orden)).size !== datos.length) errores.push('orden repetido');
+      for (const sala of datos) {
+        if (!esTexto(sala.id, 1, 30)) errores.push(`${sala.id}: id`);
+        if (!esTexto(sala.nombre, 1, 60)) errores.push(`${sala.id}: nombre`);
+        if (!esTexto(sala.descripcion, 1, 200)) errores.push(`${sala.id}: descripcion`);
+        if (!Number.isInteger(sala.orden)) errores.push(`${sala.id}: orden`);
+      }
+      return errores;
+    }
+
+    function revisarInventos(datos) {
+      const errores = [];
+      if (!idsUnicos(datos)) errores.push('id repetido');
+      for (const invento of datos) {
+        const epoca = epocas.find((opcion) => opcion.nombre === invento.epoca);
+        if (!esTexto(invento.id, 1, 30)) errores.push(`${invento.id}: id`);
+        if (!esTexto(invento.nombre, 1, 60)) errores.push(`${invento.id}: nombre`);
+        if (!esTexto(invento.inventor, 1, 60)) errores.push(`${invento.id}: inventor`);
+        if (!esTexto(invento.descripcion, 1, 140)) errores.push(`${invento.id}: descripcion`);
+        if (!esTexto(invento.historia, 300, 800)) errores.push(`${invento.id}: historia`);
+        if (!salas.some((sala) => sala.id === invento.sala)) errores.push(`${invento.id}: sala`);
+        if (!epoca) errores.push(`${invento.id}: epoca`);
+        if (epoca && !(Number.isInteger(invento.anio) && invento.anio >= epoca.desde && invento.anio <= epoca.hasta)) {
+          errores.push(`${invento.id}: anio`);
+        }
+        if (invento.imagen && !esTexto(invento.imagenAlt, 1, 140)) errores.push(`${invento.id}: imagenAlt`);
+        if (invento.imagen && !/^assets\/img\/[\w-]+\.svg$/.test(invento.imagen)) errores.push(`${invento.id}: imagen`);
+      }
+      return errores;
+    }
+
+    function revisarVisita(datos) {
+      const errores = [];
+      const hora = /^([01]\d|2[0-3]):[0-5]\d$/;
+      if (datos.horarios.length !== 7) errores.push('horarios');
+      if (new Set(datos.horarios.map((horario) => horario.dia)).size !== datos.horarios.length) errores.push('dia repetido');
+      for (const horario of datos.horarios) {
+        const abierto = hora.test(horario.abre) && hora.test(horario.cierra) && horario.abre < horario.cierra;
+        if (horario.cerrado !== true && !abierto) errores.push(`${horario.dia}: horario`);
+      }
+      for (const tarifa of datos.tarifas) {
+        if (!esTexto(tarifa.tipo, 1, 60)) errores.push('tarifa: tipo');
+        if (!(Number.isFinite(tarifa.precio) && tarifa.precio >= 0)) errores.push(`${tarifa.tipo}: precio`);
+      }
+      if (!esTexto(datos.direccion, 1, 200)) errores.push('direccion');
+      return errores;
+    }
+
+    function sinErrores(errores) {
+      assert(errores.length === 0, errores.join('; '));
+    }
+
+    // Copia los datos, cambia el primer invento y comprueba que se detecte el error.
+    function detecta(cambio, error) {
+      const copia = structuredClone(inventos);
+      Object.assign(copia[0], cambio);
+      const errores = revisarInventos(copia);
+      const esperado = error === 'id repetido' ? error : `${copia[0].id}: ${error}`;
+      assert(errores.includes(esperado), `se esperaba "${esperado}"`);
+    }
+
+    function cuentaMinima(campo, valores, minimo) {
+      for (const valor of valores) {
+        const total = inventos.filter((invento) => invento[campo] === valor).length;
+        assert(total >= minimo, `${valor}: ${total}`);
+      }
+    }
+
+    prueba('las salas son válidas', () => sinErrores(revisarSalas(salas)));
+    prueba('los inventos son válidos', () => sinErrores(revisarInventos(inventos)));
+    prueba('los horarios, las tarifas y la dirección son válidos', () => sinErrores(revisarVisita(visita)));
+
+    prueba('hay al menos 3 salas', () => assert(salas.length >= 3, String(salas.length)));
+    prueba('hay al menos 12 inventos', () => assert(inventos.length >= 12, String(inventos.length)));
+    prueba('cada sala tiene al menos 3 inventos', () => cuentaMinima('sala', salas.map((sala) => sala.id), 3));
+    prueba('cada época tiene al menos 2 inventos', () => cuentaMinima('epoca', epocas.map((epoca) => epoca.nombre), 2));
+    prueba('hay un invento sin imagen', () => assert(inventos.some((invento) => !invento.imagen), 'no hay'));
+    prueba('hay un nombre de 55 a 60 caracteres', () => assert(inventos.some((invento) => invento.nombre.length >= 55), 'no hay'));
+    prueba('hay un día cerrado y una tarifa gratis', () => {
+      assert(visita.horarios.some((horario) => horario.cerrado), 'no hay día cerrado');
+      assert(visita.tarifas.some((tarifa) => tarifa.precio === 0), 'no hay tarifa gratis');
+    });
+
+    prueba('detecta un id repetido', () => detecta({ id: inventos[1].id }, 'id repetido'));
+    prueba('detecta una sala inexistente', () => detecta({ sala: 'sotano' }, 'sala'));
+    prueba('detecta una época inválida', () => detecta({ epoca: 'Era de piedra' }, 'epoca'));
+    prueba('detecta un año fuera de su época', () => detecta({ anio: 1870 }, 'anio'));
+    prueba('acepta el último año de su época', () => {
+      const copia = structuredClone(inventos);
+      copia[0].anio = 1869;
+      sinErrores(revisarInventos(copia));
+    });
+    prueba('detecta una descripción de 141 caracteres', () => detecta({ descripcion: 'a'.repeat(141) }, 'descripcion'));
+    prueba('detecta una historia de 299 caracteres', () => detecta({ historia: 'a'.repeat(299) }, 'historia'));
+    prueba('detecta una historia de 801 caracteres', () => detecta({ historia: 'a'.repeat(801) }, 'historia'));
+    prueba('detecta una imagen sin texto alternativo', () => detecta({ imagenAlt: '' }, 'imagenAlt'));
+    prueba('detecta una ruta de imagen absoluta', () => detecta({ imagen: '/assets/img/a.svg' }, 'imagen'));
+    prueba('detecta un horario sin hora de cierre', () => {
+      const copia = structuredClone(visita);
+      copia.horarios[1] = { dia: 'Martes', abre: '10:00' };
+      assert(revisarVisita(copia).includes('Martes: horario'), 'no se detectó');
+    });
+    prueba('detecta un precio negativo', () => {
+      const copia = structuredClone(visita);
+      copia.tarifas[0].precio = -1;
+      assert(revisarVisita(copia).includes('General: precio'), 'no se detectó');
+    });
+
+    const resumen = document.querySelector('#resumen');
+    resumen.className = fallan === 0 ? 'ok' : 'falla';
+    resumen.textContent = `${pasan} pasan, ${fallan} fallan`;
+  </script>
+</body>
+</html>
