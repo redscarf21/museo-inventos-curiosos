@@ -47,7 +47,9 @@ a {
   color: var(--verde);
 }
 
-:focus-visible {
+/* Este título recibe el foco al elegir una sala, también con el ratón */
+:focus-visible,
+#titulo-coleccion:focus {
   outline: 3px solid var(--verde);
   outline-offset: 3px;
 }
@@ -329,6 +331,12 @@ select {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 2rem;
   align-items: start;
+}
+
+/* Con el texto muy ampliado, la tabla se desplaza dentro de su recuadro */
+.tabla {
+  min-width: 0;
+  overflow-x: auto;
 }
 
 table {
