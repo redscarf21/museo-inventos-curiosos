@@ -1,11 +1,16 @@
 # Museo de Inventos Curiosos
 
-This will be a static website for a fictional museum.
-It will use HTML, CSS and JavaScript without external libraries.
-The project has not been built yet; this is only the folder skeleton.
+This is a static website for a fictional museum.
+It uses HTML, CSS and JavaScript without external libraries.
+Visitors can browse rooms, filter inventions and open a detail card for each one.
 
-**Museo ficticio.** Todo el contenido será inventado.
+**Museo ficticio.** Todo el contenido es inventado.
+
+## Sitio publicado
+
+- [Visitar el museo](https://redscarf21.github.io/museo-inventos-curiosos/)
+- [Ejecutar las pruebas](https://redscarf21.github.io/museo-inventos-curiosos/tests/tests.html)
 
 ## Estado
 
-Esqueleto de carpetas. Todavía no hay código ni página publicada.
+El sitio está publicado con GitHub Pages desde la rama `main`. Falta completar esta documentación.
