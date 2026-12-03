@@ -26,10 +26,10 @@
 - 2026-12-03: la persona dueña abrió las pruebas: 44 pasan, 0 fallan.
 - 2026-12-03: fase 8 terminada. Pull Request 9 fusionado en `main` y publicado.
 - 2026-12-03: README completo y cinco capturas. Enlaces comprobados e instrucciones para agregar un invento y una sala seguidas en una copia. Pruebas locales: 44 pasan, 0 fallan.
+- 2026-12-03: fase 9 terminada. Pull Request 10 fusionado en `main` y etiqueta `v1.0.0` publicada en `7572aca`.
 
 ## Pendiente
 
-- Fase 9: revisar y fusionar el Pull Request, y crear la etiqueta `v1.0.0`.
 - Ver el ajuste para teléfono en un teléfono real.
 - Probar con un lector de pantalla y otro navegador.
 
