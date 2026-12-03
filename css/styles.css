@@ -159,11 +159,82 @@ main > section + section {
   max-width: 65ch;
 }
 
-/* Cuadrícula para las tarjetas de la fase 4 */
+/* Tarjetas */
 .cuadricula {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: var(--espacio);
+}
+
+.tarjeta {
+  min-width: 0;
+  padding: var(--espacio);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie);
+}
+
+.tarjeta img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--espacio);
+}
+
+.tarjeta h3 {
+  margin: 0 0 0.5rem;
+}
+
+.tarjeta p {
+  margin: 0 0 0.5rem;
+}
+
+.dato {
+  color: var(--cobre);
+  font-weight: bold;
+}
+
+/* Visita */
+.visita {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: top;
+}
+
+#tarifas td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.aviso {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: var(--espacio);
+  background: var(--superficie);
+  text-align: center;
 }
 
 footer {

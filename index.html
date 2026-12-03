@@ -33,20 +33,41 @@
       <p><a class="boton" href="#coleccion">Ver la colección</a></p>
     </section>
 
-    <!-- El contenido de estas tres secciones se generará con JavaScript en la fase 4 -->
+    <noscript>
+      <p class="aviso">Para ver las salas, la colección y los datos de la visita, activa JavaScript en tu navegador.</p>
+    </noscript>
+
+    <!-- El contenido de estas tres secciones lo genera js/render.js -->
     <section id="salas" aria-labelledby="titulo-salas">
       <h2 id="titulo-salas">Salas</h2>
-      <p>Sección en preparación.</p>
+      <ul id="lista-salas" class="cuadricula" role="list"></ul>
     </section>
 
     <section id="coleccion" aria-labelledby="titulo-coleccion">
       <h2 id="titulo-coleccion">Colección</h2>
-      <p>Sección en preparación.</p>
+      <ul id="lista-inventos" class="cuadricula" role="list"></ul>
     </section>
 
     <section id="visita" aria-labelledby="titulo-visita">
       <h2 id="titulo-visita">Visita</h2>
-      <p>Sección en preparación.</p>
+      <div class="visita">
+        <table>
+          <caption>Horarios</caption>
+          <thead>
+            <tr><th scope="col">Día</th><th scope="col">Horario</th></tr>
+          </thead>
+          <tbody id="horarios"></tbody>
+        </table>
+        <table>
+          <caption>Entradas</caption>
+          <thead>
+            <tr><th scope="col">Tipo</th><th scope="col">Precio</th><th scope="col">Nota</th></tr>
+          </thead>
+          <tbody id="tarifas"></tbody>
+        </table>
+      </div>
+      <h3>Dirección</h3>
+      <p id="direccion"></p>
     </section>
 
     <section id="acerca" aria-labelledby="titulo-acerca">

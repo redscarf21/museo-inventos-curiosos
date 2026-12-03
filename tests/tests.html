@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Las rutas parten de la raíz del proyecto, como en index.html -->
+  <base href="../">
   <title>Pruebas del museo</title>
   <style>
     body { max-width: 50rem; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
@@ -16,9 +18,11 @@
   <ol id="resultados"></ol>
 
   <script type="module">
-    import { salas } from '../js/data/salas.js';
-    import { epocas, inventos } from '../js/data/inventos.js';
-    import { visita } from '../js/data/visita.js';
+    import { salas } from './js/data/salas.js';
+    import { epocas, inventos } from './js/data/inventos.js';
+    import { visita } from './js/data/visita.js';
+    import { contarPorSala } from './js/filtros.js';
+    import { crearImagen, formatearPrecio, mostrarColeccion, mostrarSalas, mostrarVisita, textoConteo } from './js/render.js';
 
     const lista = document.querySelector('#resultados');
     let pasan = 0;
@@ -164,6 +168,63 @@
       const copia = structuredClone(visita);
       copia.tarifas[0].precio = -1;
       assert(revisarVisita(copia).includes('General: precio'), 'no se detectó');
+    });
+
+    prueba('el conteo por sala coincide con los inventos', () => {
+      const total = salas.reduce((suma, sala) => suma + contarPorSala(inventos, sala.id), 0);
+      assert(total === inventos.length, String(total));
+      assert(contarPorSala(inventos, 'sotano') === 0, 'sala inexistente');
+      assert(contarPorSala([{ sala: 'hogar' }, { sala: 'ocio' }, { sala: 'hogar' }], 'hogar') === 2, 'conteo conocido');
+    });
+    prueba('el texto del conteo distingue singular y plural', () => {
+      assert(textoConteo(0) === '0 inventos', '0');
+      assert(textoConteo(1) === '1 invento', '1');
+      assert(textoConteo(4) === '4 inventos', '4');
+    });
+    prueba('los precios se muestran con dos decimales o como Gratis', () => {
+      assert(formatearPrecio(0) === 'Gratis', '0');
+      assert(formatearPrecio(12) === 'S/ 12.00', '12');
+      assert(formatearPrecio(6.5) === 'S/ 6.50', '6.5');
+    });
+    prueba('se muestran 0, 1 y todos los inventos', () => {
+      const contenedor = document.createElement('ul');
+      for (const total of [inventos.length, 1, 0]) {
+        mostrarColeccion(contenedor, inventos.slice(0, total), salas);
+        assert(contenedor.children.length === total, String(total));
+      }
+    });
+    prueba('una sala nueva aparece en su orden y con 0 inventos', () => {
+      const contenedor = document.createElement('ul');
+      const nueva = { id: 'sotano', nombre: 'Sótano', descripcion: 'Vacío', orden: 0 };
+      mostrarSalas(contenedor, [...salas, nueva], inventos);
+      assert(contenedor.children.length === salas.length + 1, 'cantidad');
+      assert(contenedor.firstChild.textContent.includes('0 inventos'), 'conteo u orden');
+    });
+    prueba('los símbolos de HTML se muestran como texto', () => {
+      const contenedor = document.createElement('ul');
+      const nombre = '<b>Á & "ñ"</b>';
+      mostrarColeccion(contenedor, [{ ...inventos[0], nombre }], salas);
+      assert(contenedor.querySelector('h3').textContent === nombre, 'texto');
+      assert(contenedor.querySelector('b') === null, 'se creó una etiqueta');
+    });
+    prueba('un invento sin imagen usa el marcador decorativo', () => {
+      const imagen = crearImagen({ nombre: 'Sin imagen' });
+      assert(imagen.getAttribute('src') === 'assets/img/marcador.svg' && imagen.alt === '', 'marcador');
+    });
+    prueba('una imagen que falla usa el marcador decorativo', () => {
+      const imagen = crearImagen(inventos[0]);
+      assert(imagen.alt === inventos[0].imagenAlt, 'texto alternativo');
+      imagen.dispatchEvent(new Event('error'));
+      assert(imagen.getAttribute('src') === 'assets/img/marcador.svg' && imagen.alt === '', 'marcador');
+    });
+    prueba('la visita muestra 7 días, Cerrado, Gratis y la dirección', () => {
+      const horarios = document.createElement('tbody');
+      const tarifas = document.createElement('tbody');
+      const direccion = document.createElement('p');
+      mostrarVisita(horarios, tarifas, direccion, visita);
+      assert(horarios.children.length === 7 && horarios.textContent.includes('Cerrado'), 'horarios');
+      assert(tarifas.textContent.includes('Gratis') && tarifas.textContent.includes('S/ 12.00'), 'tarifas');
+      assert(direccion.textContent === visita.direccion, 'dirección');
     });
 
     const resumen = document.querySelector('#resumen');
