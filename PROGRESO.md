@@ -9,10 +9,13 @@
 - 2026-12-03: `index.html` con la estructura y los textos aprobados; estructura y enlaces revisados en el navegador.
 - 2026-12-03: fase 1 terminada. Pull Request 1 fusionado en `main`.
 - 2026-12-03: diseño responsive y menú móvil, probados en el navegador integrado a 320, 390, 768 y 1280 px.
+- 2026-12-03: fase 2 terminada. Pull Request 2 fusionado en `main`.
+- 2026-12-03: datos del museo, 5 SVG propios y `tests/tests.html`. Ejecución en el navegador integrado: 22 pasan, 0 fallan.
 
 ## Pendiente
 
-- Fase 2: revisar y fusionar el Pull Request.
+- Fase 3: revisar y fusionar el Pull Request.
+- Abrir `tests/tests.html` personalmente (condición para terminar el proyecto).
 
 ## Decisiones
 
