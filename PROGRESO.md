@@ -11,10 +11,12 @@
 - 2026-12-03: diseño responsive y menú móvil, probados en el navegador integrado a 320, 390, 768 y 1280 px.
 - 2026-12-03: fase 2 terminada. Pull Request 2 fusionado en `main`.
 - 2026-12-03: datos del museo, 5 SVG propios y `tests/tests.html`. Ejecución en el navegador integrado: 22 pasan, 0 fallan.
+- 2026-12-03: fase 3 terminada. Pull Request 3 fusionado en `main`.
+- 2026-12-03: salas, colección y visita generadas desde los datos. Pruebas en el navegador integrado: 31 pasan, 0 fallan.
 
 ## Pendiente
 
-- Fase 3: revisar y fusionar el Pull Request.
+- Fase 4: revisar y fusionar el Pull Request.
 - Abrir `tests/tests.html` personalmente (condición para terminar el proyecto).
 
 ## Decisiones
@@ -25,3 +27,4 @@
 - 2026-12-03: hacer el primer commit directo en `main`, porque el repositorio estaba vacío y un Pull Request necesita una rama base. El resto pasa por ramas.
 - 2026-12-03: no hacer el diagnóstico inicial; las explicaciones parten de lo básico.
 - 2026-12-03: no usar desplazamiento suave. Falló en una prueba, no se confirmó la causa y el proyecto no lo necesita.
+- 2026-12-03: crear el contenido con `textContent` y no con `innerHTML`, para que los símbolos se muestren como texto.
