@@ -1,0 +1,10 @@
+# Preparación de entrevistas (solo local)
+ENTREVISTA.md
+
+# Configuración local
+.env
+.vscode/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
