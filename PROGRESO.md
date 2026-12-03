@@ -15,10 +15,12 @@
 - 2026-12-03: salas, colección y visita generadas desde los datos. Pruebas en el navegador integrado: 31 pasan, 0 fallan.
 - 2026-12-03: fase 4 terminada. Pull Request 4 fusionado en `main`.
 - 2026-12-03: filtros combinables, contador y mensaje sin resultados. Pruebas en el navegador integrado: 40 pasan, 0 fallan.
+- 2026-12-03: fase 5 terminada. Pull Request 5 fusionado en `main`.
+- 2026-12-03: ficha de detalle con `<dialog>`. Pruebas en el navegador integrado: 44 pasan, 0 fallan.
 
 ## Pendiente
 
-- Fase 5: revisar y fusionar el Pull Request.
+- Fase 6: revisar y fusionar el Pull Request.
 - Abrir `tests/tests.html` personalmente (condición para terminar el proyecto).
 
 ## Decisiones
@@ -32,3 +34,5 @@
 - 2026-12-03: crear el contenido con `textContent` y no con `innerHTML`, para que los símbolos se muestren como texto.
 - 2026-12-03: mover la Silla de los aplausos a la sala Hogar, para que una combinación de filtros quede sin inventos.
 - 2026-12-03: el botón de cada sala quita el filtro de época, para no mostrar una lista vacía sin motivo visible.
+- 2026-12-03: usar un solo `<dialog>` para todos los inventos y bloquear el fondo con `:has`, sin depender del evento `close`.
+- 2026-12-03: leer el criterio de Tab como "no llega al contenido de fondo", porque el foco podría pasar a la barra del navegador.
