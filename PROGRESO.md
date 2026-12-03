@@ -3,15 +3,19 @@
 ## Hecho
 
 - 2026-12-02: carpetas y archivos base creados en local.
-- 2026-12-03: repositorio público vacío creado en GitHub y vinculado a esta carpeta, rama `main`. Lectura del remoto comprobada; push sin probar.
+- 2026-12-03: repositorio público vacío creado en GitHub y vinculado a esta carpeta, rama `main`. Lectura del remoto comprobada.
 - 2026-12-03: firma y correo noreply configurados y verificados en este repositorio.
+- 2026-12-03: fase 0 terminada. Primer commit subido a `main` y rama `feature/estructura` creada en local.
+- 2026-12-03: `index.html` con la estructura y los textos aprobados; estructura y enlaces revisados en el navegador.
 
 ## Pendiente
 
-- Fase 0: comprobar el primer push y crear la rama `feature/estructura`.
+- Fase 1: revisar y fusionar el Pull Request.
 
 ## Decisiones
 
 - 2026-12-02: trabajar un proyecto a la vez, para terminarlo y entenderlo antes de pasar al siguiente.
 - 2026-12-02: mantener `ENTREVISTA.md` solo en local, para no publicar las respuestas de preparación.
 - 2026-12-02: firmar los commits como Ariel Juárez y publicar en la cuenta redscarf21.
+- 2026-12-03: hacer el primer commit directo en `main`, porque el repositorio estaba vacío y un Pull Request necesita una rama base. El resto pasa por ramas.
+- 2026-12-03: no hacer el diagnóstico inicial; las explicaciones parten de lo básico.
